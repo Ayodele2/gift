@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday My Love</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Space+Mono&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --neon-pink: #ff006e;
+            --neon-cyan: #00d9ff;
+            --neon-purple: #b500ff;
+            --neon-yellow: #ffbe0b;
+            --neon-green: #00ff7f;
+            --dark-bg: #0a0a0f;
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --text: #ffffff;
+        }
+
+        body {
+            font-family: 'Syne', sans-serif;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, #1a0a2e 50%, #0f0020 100%);
+            color: var(--text);
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        .bg-orbs {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .orb-1 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, var(--neon-pink), transparent);
+            top: -100px;
+            left: -100px;
+        }
+
+        .orb-2 {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, var(--neon-cyan), transparent);
+            top: 50%;
+            right: -150px;
+            animation: float 25s ease-in-out infinite reverse;
+        }
+
+        .orb-3 {
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, var(--neon-purple), transparent);
+            bottom: -100px;
+            left: 30%;
+            animation: float 22s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            25% { transform: translate(50px, 100px); }
+            50% { transform: translate(-50px, 50px); }
+            75% { transform: translate(100px, -50px); }
+        }
+
+        .screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 2rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            z-index: 50;
+            overflow-y: auto;
+        }
+
+        .screen.active {
+            opacity: 1;
+            pointer-events: auto;
+            z-index: 100;
+        }
+
+        .screen-1 {
+            background: transparent;
+            perspective: 1200px;
+        }
+
+        .hero-3d-container {
+            position: relative;
+            width: 400px;
+            height: 500px;
+            transform-style: preserve-3d;
+            animation: float3d 4s ease-in-out infinite;
+            z-index: 2;
+            margin-bottom: 2rem;
+        }
+
+        @keyframes float3d {
+            0%, 100% { transform: translateY(0) rotateX(5deg) rotateZ(-5deg); }
+            50% { transform: translateY(-30px) rotateX(-5deg) rotateZ(5deg); }
+        }
+
+        .hero-card {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 0, 110, 0.2), rgba(0, 217, 255, 0.2));
+            border: 3px solid var(--neon-pink);
+            border-radius: 30px;
+            padding: 3rem 2rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 50px rgba(255, 0, 110, 0.3), inset 0 0 50px rgba(255, 0, 110, 0.1);
+            transform-style: preserve-3d;
+            position: relative;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-greeting {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--neon-cyan);
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+            font-family: 'Space Mono', monospace;
+        }
+
+        .hero-main-text {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, var(--neon-pink), var(--neon-yellow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.3;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+        }
+
+        .hero-subtext {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        .hero-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--neon-pink);
+            margin-top: 1rem;
+            box-shadow: 0 0 20px rgba(255, 0, 110, 0.4);
+        }
+
+        .gift-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            z-index: 2;
+        }
+
+        .btn-red {
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 3px solid #ff0040;
+            background: transparent;
+            color: #ff0040;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            font-family: 'Syne', sans-serif;
+            transition: all 0.3s ease;
+            border-radius: 8px;
+        }
+
+        .btn-red::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: #ff0040;
+            transition: left 0.4s ease;
+            z-index: -1;
+        }
+
+        .btn-red:hover {
+            color: var(--dark-bg);
+            box-shadow: 0 0 30px rgba(255, 0, 64, 0.6);
+        }
+
+        .btn-red:hover::before {
+            left: 0;
+        }
+
+        .screen-2 {
+            background: transparent;
+        }
+
+        .refused-container {
+            z-index: 2;
+            max-width: 600px;
+            text-align: center;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .refused-title {
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(90deg, var(--neon-pink), var(--neon-yellow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 2rem;
+            letter-spacing: -2px;
+        }
+
+        .refused-text {
+            font-size: 1.5rem;
+            color: var(--neon-cyan);
+            margin-bottom: 3rem;
+            line-height: 1.6;
+            font-weight: 700;
+        }
+
+        .refused-emoji {
+            font-size: 4rem;
+            margin-bottom: 2rem;
+            animation: bounce 1s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .screen-3 {
+            background: transparent;
+        }
+
+        .gift-grid-wrapper {
+            z-index: 2;
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        .gift-title {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--neon-yellow);
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .gift-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .gift-card {
+            aspect-ratio: 1;
+            background: var(--glass-bg);
+            border: 3px solid var(--neon-pink);
+            border-radius: 20px;
+            padding: 2rem;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            backdrop-filter: blur(10px);
+        }
+
+        .gift-card:hover {
+            border-color: var(--neon-yellow);
+            box-shadow: 0 0 30px rgba(255, 190, 11, 0.4), inset 0 0 20px rgba(0, 217, 255, 0.1);
+            transform: translateY(-15px) scale(1.02);
+        }
+
+        .gift-card-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            width: 100%;
+        }
+
+        .gift-card-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .gift-card-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--neon-pink), var(--neon-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .gift-card-desc {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.6);
+            font-family: 'Space Mono', monospace;
+        }
+
+        .screen-4 {
+            background: transparent;
+        }
+
+        .personal-wrapper {
+            z-index: 2;
+            width: 100%;
+            max-width: 900px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--neon-yellow);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .upload-area {
+            background: var(--glass-bg);
+            border: 3px dashed var(--neon-cyan);
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .upload-area:hover {
+            border-color: var(--neon-pink);
+            background: rgba(255, 0, 110, 0.05);
+            box-shadow: 0 0 20px rgba(255, 0, 110, 0.2);
+        }
+
+        .upload-area input {
+            display: none;
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .upload-text {
+            color: var(--neon-cyan);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .upload-hint {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.85rem;
+        }
+
+        .upload-area img {
+            max-width: 300px;
+            width: 100%;
+            height: auto;
+            border-radius: 15px;
+            margin: 1rem 0;
+            border: 2px solid var(--neon-cyan);
+        }
+
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .media-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            aspect-ratio: 1;
+            border: 2px solid var(--neon-cyan);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .media-item:hover {
+            border-color: var(--neon-pink);
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255, 0, 110, 0.3);
+        }
+
+        .media-item img, .media-item video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .media-remove {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            width: 30px;
+            height: 30px;
+            background: var(--neon-pink);
+            border: none;
+            color: white;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .media-remove:hover {
+            transform: scale(1.2);
+        }
+
+        .play-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2rem;
+            pointer-events: none;
+        }
+
+        .video-display {
+            max-width: 500px;
+            width: 100%;
+            border-radius: 15px;
+            margin: 1rem auto;
+            border: 3px solid var(--neon-pink);
+            display: block;
+        }
+
+        .screen-5, .screen-6, .screen-7 {
+            background: transparent;
+        }
+
+        .message-container {
+            z-index: 2;
+            width: 100%;
+            max-width: 800px;
+            background: var(--glass-bg);
+            border: 3px solid var(--neon-pink);
+            border-radius: 25px;
+            padding: 3rem;
+            backdrop-filter: blur(10px);
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--neon-yellow);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .message-input-area {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .message-input-area p {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.8;
+            font-size: 1rem;
+            text-align: left;
+        }
+
+        .message-textarea {
+            width: 100%;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid var(--neon-cyan);
+            border-radius: 12px;
+            color: var(--text);
+            font-family: 'Syne', sans-serif;
+            font-size: 1rem;
+            min-height: 200px;
+            resize: vertical;
+            transition: all 0.3s ease;
+        }
+
+        .message-textarea:focus {
+            outline: none;
+            border-color: var(--neon-pink);
+            box-shadow: 0 0 20px rgba(255, 0, 110, 0.3);
+            background: rgba(255, 0, 110, 0.05);
+        }
+
+        .message-textarea::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .section-navigation {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-btn {
+            padding: 0.8rem 1.5rem;
+            border: 2px solid var(--neon-cyan);
+            background: transparent;
+            color: var(--neon-cyan);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            font-family: 'Syne', sans-serif;
+        }
+
+        .nav-btn:hover {
+            border-color: var(--neon-pink);
+            color: var(--neon-pink);
+            box-shadow: 0 0 20px rgba(255, 0, 110, 0.3);
+        }
+
+        .nav-btn.primary {
+            border-color: var(--neon-pink);
+            color: var(--neon-pink);
+            background: rgba(255, 0, 110, 0.1);
+        }
+
+        .confetti {
+            position: fixed;
+            pointer-events: none;
+            z-index: 99;
+        }
+
+        .screen-celebration {
+            background: transparent;
+        }
+
+        .celebration-wrapper {
+            z-index: 2;
+            text-align: center;
+            max-width: 600px;
+        }
+
+        .celebration-title {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            background: linear-gradient(90deg, var(--neon-pink), var(--neon-yellow), var(--neon-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .celebration-text {
+            font-size: 1.3rem;
+            color: var(--neon-cyan);
+            margin-bottom: 3rem;
+            font-family: 'Space Mono', monospace;
+            letter-spacing: 1px;
+        }
+
+        .audio-control {
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .audio-control audio {
+            max-width: 100%;
+            width: 300px;
+        }
+
+        .dot-nav {
+            position: fixed;
+            top: 50%;
+            right: 2rem;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            z-index: 200;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            border: 2px solid var(--neon-cyan);
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: var(--neon-pink);
+            border-color: var(--neon-pink);
+            box-shadow: 0 0 15px rgba(255, 0, 110, 0.6);
+        }
+
+        .dot:hover {
+            border-color: var(--neon-pink);
+            transform: scale(1.3);
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotateZ(720deg);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .dot-nav { display: none; }
+            .gift-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .hero-3d-container { width: 100%; height: 400px; max-width: 350px; }
+            .hero-main-text { font-size: 1.8rem; }
+            .gift-grid { grid-template-columns: 1fr; }
+            .media-grid { grid-template-columns: repeat(2, 1fr); }
+            .message-container { padding: 2rem; }
+            .screen { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <div class="screen screen-1 active">
+        <div class="hero-3d-container">
+            <div class="hero-card">
+                <div class="hero-content">
+                    <div class="hero-greeting">Hello</div>
+                    <div class="hero-main-text">My Love</div>
+                    <div class="hero-subtext">Do you want to see your gift?</div>
+                    <img src="pic.jpg" alt="Your Picture" class="hero-image" onerror="this.style.display='none'">
+                </div>
+            </div>
+        </div>
+        <div class="gift-buttons">
+            <button class="btn-red" onclick="goToScreen(2)">Yes Please</button>
+            <button class="btn-red" onclick="goToScreen(1)">No Thanks</button>
+        </div>
+    </div>
+
+    <div class="screen screen-2">
+        <div class="refused-container">
+            <div class="refused-emoji">😊</div>
+            <div class="refused-title">I Promise You'll Like It!</div>
+            <div class="refused-text">Come on, just take a peek. I've put so much love into creating this for you. You deserve all the happiness in the world!</div>
+            <button class="btn-red" onclick="goToScreen(0)" style="margin-top: 2rem;">Try Again</button>
+        </div>
+    </div>
+
+    <div class="screen screen-3">
+        <div class="gift-grid-wrapper">
+            <h2 class="gift-title">Your Gift Awaits 🎁</h2>
+            <div class="audio-control">
+                <audio id="birthdayAudio" controls loop>
+                    <source src="simi.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+            </div>
+            <div class="gift-grid">
+                <div class="gift-card" onclick="goToScreen(3)">
+                    <div class="gift-card-content">
+                        <span class="gift-card-icon">📸</span>
+                        <div class="gift-card-title">Memories</div>
+                        <div class="gift-card-desc">Photos & Videos</div>
+                    </div>
+                </div>
+                <div class="gift-card" onclick="goToScreen(4)">
+                    <div class="gift-card-content">
+                        <span class="gift-card-icon">💖</span>
+                        <div class="gift-card-title">Personal Message</div>
+                        <div class="gift-card-desc">From My Heart</div>
+                    </div>
+                </div>
+                <div class="gift-card" onclick="goToScreen(5)">
+                    <div class="gift-card-content">
+                        <span class="gift-card-icon">🏆</span>
+                        <div class="gift-card-title">Achievements</div>
+                        <div class="gift-card-desc">You're Amazing</div>
+                    </div>
+                </div>
+                <div class="gift-card" onclick="goToScreen(6)">
+                    <div class="gift-card-content">
+                        <span class="gift-card-icon">✨</span>
+                        <div class="gift-card-title">Dreams</div>
+                        <div class="gift-card-desc">Our Future</div>
+                    </div>
+                </div>
+            </div>
+            <div class="section-navigation">
+                <button class="nav-btn" onclick="goToScreen(0)">← Back</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="screen screen-4">
+        <div class="personal-wrapper">
+            <h2 class="section-title">Our Memories 📸</h2>
+            <div class="upload-area" onclick="document.getElementById('photoInput').click()">
+                <div class="upload-icon">📷</div>
+                <div class="upload-text">Upload Your Photos</div>
+                <img src="pic.jpg" alt="Memory" onerror="this.style.display='none'">
+                <div class="upload-hint">Click to add memories</div>
+                <input type="file" id="photoInput" accept="image/*" multiple onchange="handlePhotoUpload(event)">
+            </div>
+            <div class="media-grid" id="photoGrid"></div>
+
+            <div class="upload-area" onclick="document.getElementById('videoInput').click()" style="margin-top: 2rem;">
+                <div class="upload-icon">🎥</div>
+                <div class="upload-text">Upload Videos</div>
+                <div class="upload-hint">A memories</div>
+                <input type="file" id="videoInput" accept="video/*" multiple onchange="handleVideoUpload(event)">
+            </div>
+            <div class="media-grid" id="videoGrid"></div>
+            <video class="video-display" loop muted autoplay playsinline>
+                <source src="video.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="section-navigation">
+                <button class="nav-btn" onclick="goToScreen(2)">← Back</button>
+                <button class="nav-btn primary" onclick="goToScreen(4)">Next →</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="screen screen-5">
+        <div class="message-container">
+            <h2 class="message-title">💖 My Personal Message</h2>
+            <div class="message-input-area">
+                <p>Today, the world feels lighter because it remembers the day you arrived. Another year has unfolded around you, and with it, new dreams, quiet victories, and gentle growth.</p>
+                <p>You are proof that time doesn't just pass — it shapes, strengthens, and beautifies the soul. May this new year of your life bring you peace that calms your heart, joy that fills your days, and dreams that find their way into reality.</p>
+                <p>Happy birthday 🎂🤍<br>May your life continue to bloom in the most beautiful ways.</p>
+                <textarea class="message-textarea" id="personalMessage" placeholder="Write your personal message for them here..."></textarea>
+                <div class="section-navigation">
+                    <button class="nav-btn" onclick="goToScreen(2)">← Back</button>
+                    <button class="nav-btn primary" onclick="goToScreen(5)">Next →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="screen screen-6">
+        <div class="message-container">
+            <h2 class="message-title">🏆 Your Achievements</h2>
+            <div class="message-input-area">
+                <p>Today, I don't just celebrate your birthday — I celebrate the journey you've walked and the milestones you've earned. This year, you didn't just exist; you grew, you fought, you learned, and you achieved things many people only dream of.</p>
+                <p>Behind your success are countless sacrifices, silent struggles, and moments where you chose discipline over comfort and courage over fear. Your achievements are not accidents; they are proof of your determination, intelligence, and strength.</p>
+                <p>As you add another year to your life, I hope you pause and truly recognize how far you've come. The world is slowly catching up to the greatness you've been building quietly. Happy birthday — may your next chapter be even greater than the last 🤍🎉</p>
+                <textarea class="message-textarea" id="achievementMessage" placeholder="Write about their achievements..."></textarea>
+                <div class="section-navigation">
+                    <button class="nav-btn" onclick="goToScreen(2)">← Back</button>
+                    <button class="nav-btn primary" onclick="goToScreen(6)">Next →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="screen screen-7">
+        <div class="message-container">
+            <h2 class="message-title">✨ Dreams & Future</h2>
+            <div class="message-input-area">
+                <p>On your birthday, I don't just celebrate your life — I celebrate your vision, your drive, and the future you're slowly building. Your dreams are not too big; they are simply waiting for the right moment, and I truly believe that moment is coming.</p>
+                <p>I see the fire in your ambition and the strength in your journey. Step by step, you are becoming the person your dreams require. One day soon, everything you've worked for will stand before you as reality — and I have no doubt you will achieve it.</p>
+                <p>Happy birthday 🎂🤍<br>May this new year bring you closer to everything your heart desires.</p>
+                <textarea class="message-textarea" id="dreamMessage" placeholder="Share dreams for their future..."></textarea>
+                <div class="section-navigation">
+                    <button class="nav-btn" onclick="goToScreen(2)">← Back</button>
+                    <button class="nav-btn primary" onclick="celebrate()">Celebrate! 🎉</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="screen screen-celebration">
+        <div class="celebration-wrapper">
+            <h2 class="celebration-title">🎉 Happy Birthday! 🎉</h2>
+            <p class="celebration-text">I Love You So Much!</p>
+            <button class="btn-red" onclick="launchCelebration()" style="margin-top: 2rem;">🎊 Launch Celebration 🎊</button>
+        </div>
+    </div>
+
+    <div class="dot-nav" id="dotNav"></div>
+
+    <script>
+        let currentScreen = 0;
+        let photos = [];
+        let videos = [];
+        const totalScreens = 8;
+
+        function initializeDots() {
+            const dotNav = document.getElementById('dotNav');
+            dotNav.innerHTML = '';
+            for (let i = 0; i < totalScreens; i++) {
+                const dot = document.createElement('div');
+                dot.className = `dot ${i === 0 ? 'active' : ''}`;
+                dot.onclick = () => goToScreen(i);
+                dotNav.appendChild(dot);
+            }
+        }
+
+        function goToScreen(index) {
+            const screens = document.querySelectorAll('.screen');
+            const dots = document.querySelectorAll('.dot');
+            screens.forEach(s => s.classList.remove('active'));
+            dots.forEach(d => d.classList.remove('active'));
+            if (index < screens.length) screens[index].classList.add('active');
+            if (dots[index]) dots[index].classList.add('active');
+            currentScreen = index;
+        }
+
+        function handlePhotoUpload(event) {
+            Array.from(event.target.files).forEach(file => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    photos.push(e.target.result);
+                    renderPhotos();
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function handleVideoUpload(event) {
+            Array.from(event.target.files).forEach(file => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    videos.push(e.target.result);
+                    renderVideos();
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function renderPhotos() {
+            const grid = document.getElementById('photoGrid');
+            grid.innerHTML = photos.map((photo, i) => `
+                <div class="media-item">
+                    <img src="${photo}" alt="photo">
+                    <button class="media-remove" onclick="removePhoto(${i})">×</button>
+                </div>
+            `).join('');
+        }
+
+        function renderVideos() {
+            const grid = document.getElementById('videoGrid');
+            grid.innerHTML = videos.map((video, i) => `
+                <div class="media-item">
+                    <video src="${video}"></video>
+                    <span class="play-icon">▶</span>
+                    <button class="media-remove" onclick="removeVideo(${i})">×</button>
+                </div>
+            `).join('');
+        }
+
+        function removePhoto(index) { photos.splice(index, 1); renderPhotos(); }
+        function removeVideo(index) { videos.splice(index, 1); renderVideos(); }
+        function celebrate() { goToScreen(totalScreens - 1); }
+
+        function launchCelebration() {
+            const colors = ['#ff006e', '#00d9ff', '#b500ff', '#ffbe0b', '#00ff7f'];
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const conf = document.createElement('div');
+                    conf.className = 'confetti';
+                    conf.style.left = Math.random() * 100 + 'vw';
+                    conf.style.top = '-20px';
+                    conf.style.width = (5 + Math.random() * 10) + 'px';
+                    conf.style.height = (5 + Math.random() * 10) + 'px';
+                    conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    conf.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                    conf.style.animation = `fall ${2 + Math.random() * 2}s linear forwards`;
+                    document.body.appendChild(conf);
+                    setTimeout(() => conf.remove(), 4000);
+                }, i * 30);
+            }
+            const audio = document.getElementById('birthdayAudio');
+            if (audio) audio.play().catch(e => console.log('Audio autoplay prevented'));
+        }
+
+        initializeDots();
+    </script>
+</body>
+</html>
